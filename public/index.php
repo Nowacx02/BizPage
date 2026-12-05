@@ -1,9 +1,8 @@
-$dsn = 'mysql:host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_NAME') . ';charset=utf8mb4';
+<?php
+declare(strict_types=1);
 
-try {
-    $pdo = new PDO($dsn, getenv('DB_USER'), getenv('DB_PASS'));
-    $wersja = $pdo->query('SELECT VERSION()')->fetchColumn();
-    echo 'PHP ' . PHP_VERSION . ' działa. Połączenie z bazą OK: MariaDB ' . $wersja;
-} catch (PDOException $e) {
-    echo 'PHP działa, ale błąd połączenia z bazą: ' . $e->getMessage();
-}
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$router = new App\Core\Router();
+require BASE_PATH . '/app/routes.php';
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', request_path());
