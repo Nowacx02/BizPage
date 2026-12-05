@@ -1,0 +1,18 @@
+[05-Dec-2026 17:51:57 Europe/Warsaw] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'kampery_cms.uzytkownicy' doesn't exist in /var/www/html/app/Core/Database.php:26
+Stack trace:
+#0 /var/www/html/app/Core/Database.php(26): PDO->prepare('SELECT * FROM u...')
+#1 /var/www/html/app/Core/Database.php(33): App\Core\Database->run('SELECT * FROM u...', Array)
+#2 /var/www/html/app/Core/Auth.php(31): App\Core\Database->one('SELECT * FROM u...', Array)
+#3 /var/www/html/app/Controllers/Admin/AuthController.php(22): App\Core\Auth::attempt('krystian996@one...', 'aaaa')
+#4 /var/www/html/app/Core/Router.php(32): App\Controllers\Admin\AuthController->login()
+#5 /var/www/html/public/index.php(8): App\Core\Router->dispatch('POST', '/admin/logowani...')
+#6 {main}
+[05-Dec-2026 17:52:35 Europe/Warsaw] PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'kampery_cms.uzytkownicy' doesn't exist in /var/www/html/app/Core/Database.php:26
+Stack trace:
+#0 /var/www/html/app/Core/Database.php(26): PDO->prepare('SELECT * FROM u...')
+#1 /var/www/html/app/Core/Database.php(33): App\Core\Database->run('SELECT * FROM u...', Array)
+#2 /var/www/html/app/Core/Auth.php(31): App\Core\Database->one('SELECT * FROM u...', Array)
+#3 /var/www/html/app/Controllers/Admin/AuthController.php(22): App\Core\Auth::attempt('admin@example.c...', 'Kamper2026!')
+#4 /var/www/html/app/Core/Router.php(32): App\Controllers\Admin\AuthController->login()
+#5 /var/www/html/public/index.php(8): App\Core\Router->dispatch('POST', '/admin/logowani...')
+#6 {main}

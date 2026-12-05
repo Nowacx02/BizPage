@@ -5,8 +5,7 @@ define('BASE_PATH', dirname(__DIR__));
 
 spl_autoload_register(static function (string $class): void {
     $map = [
-        'App\\'                  => BASE_PATH . '/app/',
-        'PHPMailer\\PHPMailer\\' => BASE_PATH . '/lib/PHPMailer/',
+        'App\\' => BASE_PATH . '/app/',
     ];
     foreach ($map as $prefix => $dir) {
         if (str_starts_with($class, $prefix)) {

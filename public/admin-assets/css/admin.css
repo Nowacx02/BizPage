@@ -1,0 +1,16 @@
+body {
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.brand-ikona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #d0692b;
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: none !important;
+}

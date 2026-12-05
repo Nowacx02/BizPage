@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 use App\Core\App;
 use App\Core\Database;
-use App\Core\HttpException;
-use App\Core\I18n;
 use App\Core\Session;
 
 //KONFIGURACJA
@@ -51,11 +49,6 @@ function asset(string $path): string
     $version = is_file($file) ? '?v=' . filemtime($file) : '';
     return url($path) . $version;
 }
-function is_ajax(): bool
-{
-    return ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest'
-        || str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
-}
 function input(string $key, mixed $default = ''): mixed
 {
     $value = $_POST[$key] ?? $_GET[$key] ?? $default;
@@ -65,17 +58,6 @@ function redirect(string $to): never
 {
     header('Location: ' . $to, true, 302);
     exit;
-}
-function json_response(array $data, int $status = 200): never
-{
-    http_response_code($status);
-    header('Content-Type: application/json; charset=utf-8');
-    echo json_encode($data, JSON_UNESCAPED_UNICODE);
-    exit;
-}
-function abort(int $code, string $message = 'Nie znaleziono strony.'): never
-{
-    throw new HttpException($message, $code);
 }
 
 //BEZPIECZEŃSTWO I KOMUNIKATY
@@ -95,11 +77,4 @@ function csrf_field(): string
 function flash(string $type, string $message): void
 {
     Session::flash($type, $message);
-}
-
-//USTAWIENIA
-
-function setting(string $key): string
-{
-    return I18n::setting($key);
 }
