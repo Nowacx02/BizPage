@@ -1,6 +1,7 @@
 <?php
 $env = static fn (string $name, string $default = ''): string => ($v = getenv($name)) !== false && $v !== '' ? $v : $default;
 
+//CONFIG APKI/BAZY
 $config = [
     'app' => [
         'debug'    => $env('APP_DEBUG', '0') === '1',

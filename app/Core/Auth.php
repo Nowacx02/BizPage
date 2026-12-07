@@ -25,6 +25,7 @@ final class Auth
         return self::$user;
     }
 
+    //LOGOWANIE
     public static function attempt(string $email, string $password): ?string
     {
         $generic = 'Nieprawidłowy adres e-mail lub hasło.';
@@ -34,10 +35,12 @@ final class Auth
             return $generic;
         }
 
+        //BLOK
         if ($user['zablokowany_do'] !== null && strtotime($user['zablokowany_do']) > time()) {
             return 'Zbyt wiele nieudanych prób logowania. Spróbuj ponownie po ' . date('H:i', strtotime($user['zablokowany_do'])) . '.';
         }
 
+        //SPRAWDZENIE HASŁA
         if (!password_verify($password, $user['haslo_hash'])) {
             $fails = (int) $user['nieudane_logowania'] + 1;
             $locked = $fails >= (int) config('security.max_login_attempts', 5);
